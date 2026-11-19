@@ -28,6 +28,9 @@ dependencies {
     modCompileOnly "curse.maven:mekanism-268560:7904058"
     modCompileOnly "curse.maven:modern-industrialization-405388:8863289"
     modCompileOnly "curse.maven:industrial-craft-2-nostalgia-1725644:9365653"
+    modCompileOnly "maven.modrinth:Llm2zlIK:9rXElzdT" // Industrial Recrafted 1.0.3
+    modCompileOnly "maven.modrinth:cPWMitYy:fPHcU2Jd" // Transport-Lib 1.0.3
+    modCompileOnly "maven.modrinth:fKkUaEuN:sBoHobf5" // Porting Dead Libs 1.1.8
     modCompileOnly "maven.modrinth:create:UjX6dr61" // Create 6.0.10
     compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-1.21.1:1.0.6"
     compileOnly "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"

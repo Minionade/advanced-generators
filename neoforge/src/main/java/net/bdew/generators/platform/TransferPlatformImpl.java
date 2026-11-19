@@ -52,10 +52,17 @@ public final class TransferPlatformImpl {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK,type,TransferPlatformImpl::energy);
         if (ModList.get().isLoaded("buildcraftlib"))
             BuildCraftPlatform.registerCapabilities(event, type);
+        if (ModList.get().isLoaded("indrec"))
+            IndustrialRecraftedPlatform.registerCapabilities(event, type);
     }
     public static void push(MachineBlockEntity module) {
         if (module.kind().isMjOutput()) {
             BuildCraftPlatform.push(module);
+            return;
+        }
+        if (module.kind().isEuOutput()) {
+            // EU outputs only reach machines through their own mod's energy system, never as plain FE
+            if (ModList.get().isLoaded("indrec")) IndustrialRecraftedPlatform.push(module);
             return;
         }
         if (module.kind().isJoulesOutput()) { JoulesPlatform.push(module); return; }
@@ -66,7 +73,7 @@ public final class TransferPlatformImpl {
             if(module.kind().hasFacing()&&module.getBlockState().getValue(BlockStateProperties.FACING)!=side)continue;
             if(!module.outputEnabled(side))continue;
             BlockEntity target=level.getBlockEntity(module.getBlockPos().relative(side));if(target==null)continue;
-            if(module.kind().isEnergyOutput()) {
+            if(module.kind()==MachineKind.FE_OUTPUT) {
                 IEnergyStorage dst=level.getCapability(Capabilities.EnergyStorage.BLOCK,target.getBlockPos(),side.getOpposite());if(dst==null||!dst.canReceive())continue;
                 int moved=(int)core.extractEnergy(Math.min(core.outputLimit(module,side),Integer.MAX_VALUE),true);
                 if(moved>0){int accepted=dst.receiveEnergy(moved,false);if(accepted>0){core.extractEnergy(accepted,false);core.recordOutput(module,side,accepted);}}
@@ -103,7 +110,8 @@ public final class TransferPlatformImpl {
         return new NativeItemHandler(core,machine,side,core.inputSlots(),true,false);
     }
     public static IEnergyStorage energy(MachineBlockEntity machine,Direction side) {
-        if(!machine.kind().isEnergyOutput()||side==null)return null;
+        // only the FE output is an FE source; EU outputs reach machines through their own mod's energy system
+        if(machine.kind()!=MachineKind.FE_OUTPUT||side==null)return null;
         if(machine.kind().hasFacing()&&machine.getBlockState().getValue(BlockStateProperties.FACING)!=side)return null;
         var core=machine.controller();if(core==null)return null;
         if(!machine.outputEnabled(side))return null;
@@ -121,7 +129,7 @@ public final class TransferPlatformImpl {
         if(machine.kind().hasFacing()&&machine.getBlockState().getValue(BlockStateProperties.FACING)!=side)return false;
         var targetPos=machine.getBlockPos().relative(side);
         if(!level.hasChunkAt(targetPos))return false;
-        if(machine.kind().isEnergyOutput()) {
+        if(machine.kind()==MachineKind.FE_OUTPUT) {
             IEnergyStorage target=level.getCapability(Capabilities.EnergyStorage.BLOCK,targetPos,side.getOpposite());
             return target!=null&&target.canReceive();
         }

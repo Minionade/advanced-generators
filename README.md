@@ -33,6 +33,7 @@ Back up your world before upgrading, as with any version jump.
 | BuildCraft Community Edition | MJ Output module; BuildCraft's fuels burn in the fuel turbine |
 | IC2: Nostalgia | EU outputs (LV to IV) as IC2 energy sources; IC2 fuels; IC2 material recipes for upgrades |
 | Modern Industrialization | EU outputs for its cables; its fuels burn in the fuel turbine (1 EU = 4 FE) |
+| Industrial Recrafted | EU outputs (LV to IV, which are its low to insane tiers) feed its cables and machines, directly or through a cable; its Bio Fuel burns in the fuel turbine |
 | Mekanism | Joules Emitter; gas input; hydrogen and ethene fuels |
 | Electrodynamics | Electrodynamics Joules Emitter |
 | Create | Kinetic Converter: FE in, rotation out (wrench turns its axis). 256 RPM, 256 SU and 100 FE/t by default |

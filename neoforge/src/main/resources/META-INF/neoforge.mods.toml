@@ -50,6 +50,12 @@ versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.advgenerators]]
+modId="indrec"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.advgenerators]]
 modId="ic2"
 type="optional"
 versionRange="[0,)"

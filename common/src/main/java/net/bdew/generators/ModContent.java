@@ -92,7 +92,7 @@ public final class ModContent {
     }
     private static boolean euEnergyApiLoaded() {
         if (Platform.isFabric()) return Platform.isModLoaded("team_reborn_energy");
-        return Platform.isModLoaded("modern_industrialization") || Platform.isModLoaded("ic2");
+        return Platform.isModLoaded("modern_industrialization") || Platform.isModLoaded("ic2") || Platform.isModLoaded("indrec");
     }
     public static final class FluidDef {
         public final RegistrySupplier<Fluid> source, flowing;

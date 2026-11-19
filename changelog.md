@@ -26,6 +26,8 @@
 * EU per FE is a setting again (`euPerFe`, 0.25, the original's IC2 ratio) and applies to every EU output; a fuel value of 0 in `fuelValues` turns that fuel off
 * New: Mekanism Joules Emitter, Electrodynamics Joules Emitter, Create Kinetic Converter
 * New: IC2: Nostalgia EU outputs, IC2 fuels and the IC2 upgrade recipes are back
+* New: Industrial Recrafted support: the EU outputs power its machines and cables (checked against 1.1.0), with crafting recipes using its cables, and its Bio Fuel works as a fuel
+* EU outputs no longer also push plain FE into neighbouring machines or expose an FE capability; only the FE output does
 * New: 48 more fuels (Ad Astra, Electrodynamics, EnderIO, Forestry, IC2, Immersive Engineering and Petroleum, TFMG) and the `fuelMultiplier` / `fuelValues` settings
 * Fabric: fixed a server crash when an EU output pushed energy into a Tech Reborn machine; the Tech Reborn wrench now works on the machine blocks
 * Removed the Singularity Iteration integration and all Photoshop source files from the jar
